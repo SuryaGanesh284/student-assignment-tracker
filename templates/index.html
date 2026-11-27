@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Assignment Tracker</title>
+</head>
+
+<body>
+
+    <h1>Student Assignment Tracker</h1>
+
+    <h2>Add New Assignment</h2>
+
+    <form action="/add" method="POST">
+
+        <label>Assignment Title:</label>
+        <input type="text" name="title" required>
+
+        <br><br>
+
+        <label>Due Date:</label>
+        <input type="date" name="due_date" required>
+
+        <br><br>
+
+        <button type="submit">Add Assignment</button>
+
+    </form>
+
+    <h2>My Assignments</h2>
+
+    {% for assignment in assignments %}
+
+        <p>
+            {{ assignment.title }}
+            - {{ assignment.due_date }}
+            - {{ assignment.status }}
+        </p>
+
+    {% else %}
+
+        <p>No assignments added yet.</p>
+
+    {% endfor %}
+
+</body>
+</html>
