@@ -16,8 +16,8 @@ def home():
 @app.route("/add", methods=["POST"])
 def add_assignment():
 
-    title = request.form.get("title")
-    due_date = request.form.get("due_date")
+    title = request.form.get("title", "").strip()
+    due_date = request.form.get("due_date", "").strip()
 
     # Validate input
     if not title or not due_date:
